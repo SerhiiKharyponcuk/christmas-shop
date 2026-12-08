@@ -24,6 +24,12 @@ body {
   flex-direction: column;
 }
 
+.shop-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 main {
   flex: 1;
 }
@@ -88,6 +94,27 @@ nav a {
 
 nav a.active, nav a:hover, .brand:hover {
   text-decoration: underline;
+}
+
+.shop-music {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  font-size: 0.875rem;
+}
+
+.shop-music button {
+  padding: 3px 6px;
+  border: 1px solid #ffffff80;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shop-music button:hover {
+  background: #ffffff19;
 }
 
 .intro, .catalog-heading {

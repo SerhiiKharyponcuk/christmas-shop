@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import Snow from './Snow.jsx';
 
-function Header() {
+function Header({ music }) {
   return (
     <header className="header">
       <div className="container header-inner">
@@ -11,6 +11,13 @@ function Header() {
           <NavLink to="/" end>Головна</NavLink>
           <NavLink to="/products">Каталог</NavLink>
         </nav>
+        <div className="shop-music" role="group" aria-label="Різдвяна музика">
+          <span>{music.title}</span>
+          <button type="button" onClick={music.onToggle}>
+            {music.playing ? 'Вимкнути музику' : 'Увімкнути музику'}
+          </button>
+          <button type="button" onClick={music.onNext} aria-label="Наступна мелодія">Далі</button>
+        </div>
       </div>
     </header>
   );
@@ -27,10 +34,10 @@ function Footer() {
   );
 }
 
-export default function Layout() {
+export default function Layout({ music }) {
   return (
     <>
-      <Header />
+      <Header music={music} />
       <main>
         <Outlet />
       </main>

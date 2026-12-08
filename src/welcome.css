@@ -1,0 +1,323 @@
+body:has(.welcome-intro) {
+  overflow: hidden;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.replay-intro {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.welcome-intro {
+  --welcome-length: 8.2s;
+  --door-depth: 5px;
+  --zoom: 2.45;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #183d33, #081a17 85%);
+  color: #fff3d3;
+}
+
+.welcome-intro .snow {
+  opacity: 0.5;
+}
+
+.welcome-storefront {
+  position: relative;
+  width: min(940px, calc(100vw - 28px), 145svh);
+  aspect-ratio: 3 / 2;
+  transform-origin: 50% 59%;
+}
+
+.welcome-store-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 16px 70px #000b;
+}
+
+.welcome-sign {
+  position: absolute;
+  top: 28.7%;
+  left: 50%;
+  width: 31%;
+  transform: translate(-50%, -50%);
+  color: #ffdda0;
+  font-size: clamp(0.55rem, min(2.7vw, 3.3svh), 1.7rem);
+  font-weight: 750;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #201005;
+  opacity: 0;
+}
+
+.welcome-sign span {
+  display: block;
+}
+
+.welcome-doorway {
+  position: absolute;
+  top: 38.9%;
+  left: 41.53%;
+  width: 16.8%;
+  height: 40.9%;
+  perspective: 540px;
+  isolation: isolate;
+}
+
+.welcome-portal {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #482b19;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.welcome-portal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-portal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 18px #241008c7;
+  background: radial-gradient(ellipse at 50% 46%, #26160f7a, transparent 78%);
+}
+
+.welcome-door {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.welcome-door-front, .welcome-door-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.welcome-door-front {
+  transform: translateZ(calc(var(--door-depth) / 2));
+}
+
+.welcome-door-back {
+  transform: rotateY(180deg) translateZ(calc(var(--door-depth) / 2));
+  overflow: hidden;
+}
+
+.welcome-door-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: scaleX(-1);
+  background: linear-gradient(90deg, #281810bf, #2b140a66), url('./christmas-door.jpg') center / 100% 100%;
+  box-shadow: inset 0 0 6px #1e0e08;
+}
+
+.welcome-door-edge {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--door-depth);
+  transform-origin: right center;
+  transform: translateZ(calc(var(--door-depth) / -2)) rotateY(90deg);
+  background: linear-gradient(90deg, #50200f, #a35b36 36%, #3b190e);
+  backface-visibility: hidden;
+}
+
+.welcome-door-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.welcome-wreath {
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  width: 57%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 4px #18110cb3);
+  opacity: 0;
+}
+
+.welcome-message {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px;
+  color: #fff2d6;
+  font-size: clamp(0.54rem, min(1.7vw, 2.1svh), 1.05rem);
+  text-align: center;
+  text-shadow: 0 1px 5px #180800;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.welcome-message strong {
+  display: block;
+  font-size: clamp(0.67rem, min(2.15vw, 2.75svh), 1.42rem);
+  line-height: 1.06;
+}
+
+.welcome-actions {
+  position: absolute;
+  z-index: 3;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+
+.welcome-actions button {
+  padding: 6px 11px;
+  border: 1px solid #fff3d382;
+  background: #0c211ae6;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.welcome-actions button:hover:not(:disabled) {
+  background: #284335;
+}
+
+.welcome-actions button:disabled {
+  opacity: 0.6;
+}
+
+.welcome-actions .welcome-sound-prompt:not(:disabled) {
+  border-color: #ffe3a3;
+  background: #ffe3a3;
+  color: #242012;
+  font-weight: 700;
+}
+
+.welcome-actions .welcome-sound-prompt:hover:not(:disabled) {
+  background: #fff0cc;
+}
+
+.welcome-intro.is-ready {
+  animation: welcome-exit var(--welcome-length) ease-in both;
+}
+
+.is-ready .welcome-storefront {
+  animation: welcome-approach var(--welcome-length) ease-in-out both;
+}
+
+.is-ready .welcome-sign {
+  opacity: 1;
+}
+
+.is-ready .welcome-door-photo {
+  animation: welcome-door-photo var(--welcome-length) both;
+}
+
+.is-ready .welcome-wreath {
+  animation: welcome-wreath var(--welcome-length) ease-in-out both;
+}
+
+.is-ready .welcome-portal {
+  animation: welcome-interior var(--welcome-length) both;
+}
+
+.is-ready .welcome-door {
+  animation: welcome-open var(--welcome-length) cubic-bezier(0.38, 0, 0.23, 1) both;
+}
+
+.is-ready .welcome-message {
+  animation: welcome-text var(--welcome-length) ease-out both;
+}
+
+@keyframes welcome-approach {
+  0%, 8% { transform: scale(1); }
+  19% { transform: translateY(-2%) scale(1.38); }
+  31%, 92% { transform: translateY(-8%) scale(var(--zoom)); }
+  100% { transform: translateY(-9%) scale(calc(var(--zoom) * 1.035)); }
+}
+
+@keyframes welcome-door-photo {
+  0%, 22% { opacity: 0; }
+  31%, 100% { opacity: 1; }
+}
+
+@keyframes welcome-wreath {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(0); }
+  4%, 39% { opacity: 1; transform: translate(-50%, -50%) rotate(0); }
+  53% { transform: translate(-50%, -50%) rotate(367deg) scale(1.06); }
+  57%, 100% { opacity: 1; transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes welcome-interior {
+  0%, 54% { visibility: hidden; opacity: 0; }
+  57%, 100% { visibility: visible; opacity: 1; }
+}
+
+@keyframes welcome-open {
+  0%, 33.5% { transform: rotateY(0); }
+  34%, 36.5%, 39% { transform: rotateY(-1deg); }
+  35%, 37.5%, 40%, 56.7% { transform: rotateY(0); }
+  60% { transform: rotateY(-7deg); }
+  67% { transform: rotateY(-58deg); }
+  74%, 78% { transform: rotateY(-101deg); }
+  83%, 100% { transform: rotateY(-98deg); }
+}
+
+@keyframes welcome-text {
+  0%, 75% { visibility: hidden; opacity: 0; transform: translateY(3px); }
+  82%, 100% { visibility: visible; opacity: 1; transform: translateY(0); }
+}
+
+@keyframes welcome-exit {
+  0%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 650px) {
+  .welcome-intro {
+    --zoom: 3.15;
+  }
+}
+
+@media (max-width: 430px) {
+  .welcome-intro {
+    --zoom: 3.65;
+    --door-depth: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-intro.is-ready {
+    --welcome-length: 1ms;
+  }
+}
