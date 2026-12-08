@@ -8,27 +8,31 @@ import introSound from './welcome.mp3';
 import jingleBells from './jingle-bells.mp3';
 import deckTheHalls from './deck-the-halls.mp3';
 import weWishYou from './we-wish-you.mp3';
+import shchedryk from './shchedryk.mp3';
+import silentNight from './silent-night.mp3';
+import christmasTree from './o-christmas-tree.mp3';
 
 const songs = [
   { title: 'Jingle Bells', file: jingleBells },
+  { title: 'Щедрик', file: shchedryk },
   { title: 'Deck the Halls', file: deckTheHalls },
+  { title: 'Тиха ніч', file: silentNight },
   { title: 'We Wish You a Merry Christmas', file: weWishYou },
+  { title: 'О ялинко', file: christmasTree },
 ];
 
 export default function App() {
   const { pathname } = useLocation();
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [intro, setIntro] = useState(() => (
-    pathname === '/' && !reducedMotion ? { id: 0, soundOn: false } : null
+    pathname === '/' && !reducedMotion ? { id: 0, started: false, soundOn: false } : null
   ));
-  const [soundBlocked, setSoundBlocked] = useState(false);
   const [songIndex, setSongIndex] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const audio = useRef(null);
   const audioMode = useRef('');
   const introId = useRef(0);
-  const started = useRef(false);
-  const playAfterIntro = useRef(true);
+  const playAfterIntro = useRef(false);
   const showIntro = Boolean(intro) && pathname === '/';
 
   const setAudioSource = useCallback((file, mode) => {
@@ -67,20 +71,17 @@ export default function App() {
     const soundOn = await player.play().then(() => true, () => false);
 
     if (id === introId.current) {
-      setSoundBlocked(!soundOn);
-      setIntro((current) => soundOn || !current ? { id, soundOn } : current);
+      playAfterIntro.current = soundOn;
+      setIntro({ id, started: true, soundOn });
     }
   }, [setAudioSource]);
 
-  useEffect(() => {
-    if (started.current) return;
-    started.current = true;
-    if (pathname === '/' && !reducedMotion) {
-      replayWithSound();
-    } else {
-      playSong(0);
-    }
-  }, [pathname, playSong, reducedMotion, replayWithSound]);
+  function startWithoutSound() {
+    introId.current += 1;
+    audio.current.pause();
+    playAfterIntro.current = false;
+    setIntro({ ...intro, started: true, soundOn: false });
+  }
 
   useEffect(() => {
     if (pathname !== '/' && intro) {
@@ -128,7 +129,7 @@ export default function App() {
       <div className="shop-content" inert={showIntro}>
         <Routes>
           <Route element={<Layout music={music} />}>
-            <Route index element={<Home onReplay={reducedMotion ? undefined : replayWithSound} />} />
+            <Route index element={<Home />} />
             <Route path="products" element={<Products />} />
           </Route>
         </Routes>
@@ -143,9 +144,10 @@ export default function App() {
       {showIntro && (
         <WelcomeIntro
           key={intro.id}
+          started={intro.started}
           soundOn={intro.soundOn}
-          soundBlocked={soundBlocked}
           onSoundToggle={toggleIntroSound}
+          onSilentStart={startWithoutSound}
           onFinish={finishIntro}
         />
       )}

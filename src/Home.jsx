@@ -3,16 +3,13 @@ import { Link } from 'react-router-dom';
 import ProductCard from './ProductCard.jsx';
 import { products } from './products.js';
 
-export default function Home({ onReplay }) {
+export default function Home() {
   return (
     <>
       <section className="container intro">
         <h1>Новорічні подарунки</h1>
         <p>Іграшки, солодощі та декор до Нового року.</p>
-        <div className="home-actions">
-          <Link className="button" to="/products">Відкрити каталог</Link>
-          {onReplay && <button type="button" className="replay-intro" onClick={onReplay}>Заставка зі звуком</button>}
-        </div>
+        <Link className="button" to="/products">Відкрити каталог</Link>
       </section>
       <section className="container featured">
         <h2>Ідеї для подарунків</h2>
