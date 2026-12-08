@@ -153,6 +153,17 @@ nav a.active, nav a:hover, .brand:hover {
   background: #e8f0e9;
 }
 
+.button-outline:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pagination {
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
 .featured, .catalog {
   padding-block: 18px 34px;
 }
@@ -399,7 +410,7 @@ nav a.active, nav a:hover, .brand:hover {
     gap: 4px 12px;
   }
 
-  .product > .product-image {
+  .product > .product-image-link {
     grid-row: span 2;
   }
 

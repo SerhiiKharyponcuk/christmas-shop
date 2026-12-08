@@ -1,24 +1,26 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import ProductImage from './ProductImage.jsx';
 import { formatPrice, products } from './products.js';
 
 export default function ProductDetails({ onAdd }) {
   const { id } = useParams();
+  const { state } = useLocation();
   const product = products.find((item) => item.id === id);
+  const catalogPath = { pathname: '/products', search: state?.catalogSearch };
 
   if (!product) {
     return (
       <section className="container shop-page">
         <h1>Товар не знайдено</h1>
-        <Link to="/products">Повернутися до каталогу</Link>
+        <Link to={catalogPath}>Повернутися до каталогу</Link>
       </section>
     );
   }
 
   return (
     <section className="container shop-page">
-      <Link to="/products">← До каталогу</Link>
+      <Link to={catalogPath}>← До каталогу</Link>
       <div className="detail-grid">
         <ProductImage key={id} product={product} eager />
         <div className="detail-text">

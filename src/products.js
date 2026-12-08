@@ -1,3 +1,5 @@
+import { featuredGifts, giftProducts } from './giftProducts.js';
+
 export const products = [
   {
     id: 'wreath',
@@ -32,6 +34,7 @@ export const products = [
     description: 'Будиночок із цукерковими прикрасами й пряниковою мініфігуркою. Модель відкривається, щоб було видно кімнати всередині.',
     details: ['498 деталей', 'Від 10 років', 'Номер набору 40809'],
   },
+  ...featuredGifts,
   {
     id: 'teddy',
     title: 'Плюшевий ведмедик із червоним шарфом',
@@ -659,6 +662,7 @@ export const products = [
     description: 'Темний шоколад із цілими сушеними вишнями у зимовому пакованні.',
     details: ['Чорний шоколад', 'Добавка — сушена вишня'],
   },
+  ...giftProducts,
 ];
 
 export function formatPrice(price) {

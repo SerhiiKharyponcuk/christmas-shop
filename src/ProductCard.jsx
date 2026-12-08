@@ -3,12 +3,17 @@ import { Link } from 'react-router-dom';
 import ProductImage from './ProductImage.jsx';
 import { formatPrice } from './products.js';
 
-export default function ProductCard({ product, onAdd }) {
+export default function ProductCard({ product, onAdd, catalogSearch }) {
+  const productPath = `/products/${product.id}`;
+  const linkState = catalogSearch ? { catalogSearch } : undefined;
+
   return (
     <article className="product">
-      <ProductImage product={product} />
+      <Link className="product-image-link" to={productPath} state={linkState} aria-label={`Переглянути ${product.title}`}>
+        <ProductImage product={product} />
+      </Link>
       <div className="product-details">
-        <h3><Link to={`/products/${product.id}`}>{product.title}</Link></h3>
+        <h3><Link to={productPath} state={linkState}>{product.title}</Link></h3>
         <p className="category">{product.category}</p>
         <p>{product.description}</p>
       </div>

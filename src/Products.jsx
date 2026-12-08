@@ -4,6 +4,7 @@ import ProductCard from './ProductCard.jsx';
 import { products } from './products.js';
 
 const categories = [...new Set(products.map((product) => product.category))].sort((a, b) => a.localeCompare(b, 'uk'));
+const pageSize = 24;
 
 export default function Products({ onAdd }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -14,9 +15,17 @@ export default function Products({ onAdd }) {
     (!category || product.category === category) &&
     `${product.title} ${product.category} ${product.description}`.toLowerCase().includes(search),
   );
+  const pageCount = Math.max(1, Math.ceil(matchingProducts.length / pageSize));
+  const requestedPage = Number(searchParams.get('page'));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0
+    ? Math.min(requestedPage, pageCount)
+    : 1;
+  const visibleProducts = matchingProducts.slice((page - 1) * pageSize, page * pageSize);
+  const catalogSearch = searchParams.toString();
 
   function updateSearch(key, value) {
     const params = new URLSearchParams(searchParams);
+    params.delete('page');
 
     if (value) {
       params.set(key, value);
@@ -25,6 +34,19 @@ export default function Products({ onAdd }) {
     }
 
     setSearchParams(params, { replace: true });
+  }
+
+  function changePage(nextPage) {
+    const params = new URLSearchParams(searchParams);
+
+    if (nextPage === 1) {
+      params.delete('page');
+    } else {
+      params.set('page', nextPage);
+    }
+
+    setSearchParams(params);
+    window.scrollTo(0, 0);
   }
 
   return (
@@ -57,8 +79,8 @@ export default function Products({ onAdd }) {
         </h2>
         {matchingProducts.length ? (
           <div className="product-list">
-            {matchingProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={onAdd} />
+            {visibleProducts.map((product) => (
+              <ProductCard key={product.id} product={product} onAdd={onAdd} catalogSearch={catalogSearch} />
             ))}
           </div>
         ) : (
@@ -68,6 +90,17 @@ export default function Products({ onAdd }) {
               Скинути фільтри
             </button>
           </div>
+        )}
+        {pageCount > 1 && (
+          <nav className="pagination" aria-label="Сторінки каталогу">
+            <button type="button" className="button button-outline" disabled={page === 1} onClick={() => changePage(page - 1)}>
+              ← Назад
+            </button>
+            <span>Сторінка {page} з {pageCount}</span>
+            <button type="button" className="button button-outline" disabled={page === pageCount} onClick={() => changePage(page + 1)}>
+              Далі →
+            </button>
+          </nav>
         )}
       </section>
     </>

@@ -19,7 +19,9 @@ export default function Cart({ cart, onChangeQuantity }) {
 
               return (
                 <li key={id} className="product">
-                  <ProductImage product={product} />
+                  <Link className="product-image-link" to={`/products/${id}`} aria-label={`Переглянути ${title}`}>
+                    <ProductImage product={product} />
+                  </Link>
                   <div className="product-details">
                     <h2><Link to={`/products/${id}`}>{title}</Link></h2>
                     <p className="category">{formatPrice(product.price)} за одиницю</p>
