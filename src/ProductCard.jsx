@@ -4,7 +4,7 @@ export default function ProductCard({ product }) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="product-card">
+    <article className="product">
       <div className="product-image">
         {imageError ? (
           <span className="no-photo">Фото недоступне</span>
@@ -18,11 +18,11 @@ export default function ProductCard({ product }) {
         )}
       </div>
       <div className="product-details">
-        <span className="category">{product.category}</span>
         <h3>{product.title}</h3>
+        <p className="category">{product.category}</p>
         <p>{product.description}</p>
-        <strong className="price">{product.price.toLocaleString('uk-UA')} ₴</strong>
       </div>
+      <strong className="price">{product.price.toLocaleString('uk-UA')} ₴</strong>
     </article>
   );
 }

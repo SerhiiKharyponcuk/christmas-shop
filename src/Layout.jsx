@@ -6,10 +6,7 @@ function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link className="brand" to="/">
-          <span aria-hidden="true">❄</span>
-          Christmas Shop
-        </Link>
+        <Link className="brand" to="/">Christmas Shop</Link>
         <nav aria-label="Головна навігація">
           <NavLink to="/" end>Головна</NavLink>
           <NavLink to="/products">Каталог</NavLink>
@@ -23,10 +20,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <Link className="brand" to="/">
-          <span aria-hidden="true">❄</span>
-          Christmas Shop
-        </Link>
+        <Link to="/">Christmas Shop</Link>
         <span>Веселих свят!</span>
       </div>
     </footer>

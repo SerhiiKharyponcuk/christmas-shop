@@ -25,23 +25,23 @@ export default function Products() {
 
   return (
     <>
-      <section className="catalog-heading">
-        <div className="container">
-          <h1>Каталог подарунків</h1>
-          <label htmlFor="search">Пошук товарів</label>
-          <input
-            id="search"
-            type="search"
-            placeholder="Наприклад, чашка"
-            value={query}
-            onChange={(event) => updateSearch(event.target.value)}
-          />
-        </div>
+      <section className="container catalog-heading">
+        <h1>Каталог подарунків</h1>
+        <label htmlFor="search">Пошук товарів</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Наприклад, чашка"
+          value={query}
+          onChange={(event) => updateSearch(event.target.value)}
+        />
       </section>
       <section className="container catalog" aria-label="Товари">
-        <p className="result-count" role="status">Знайдено товарів: {matchingProducts.length}</p>
+        <h2 className="result-count">
+          <span role="status">Знайдено товарів: {matchingProducts.length}</span>
+        </h2>
         {matchingProducts.length ? (
-          <div className="product-grid">
+          <div className="product-list">
             {matchingProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
