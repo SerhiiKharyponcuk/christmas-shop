@@ -11,6 +11,12 @@ import weWishYou from './we-wish-you.mp3';
 import shchedryk from './shchedryk.mp3';
 import silentNight from './silent-night.mp3';
 import christmasTree from './o-christmas-tree.mp3';
+import joyToTheWorld from './joy-to-the-world.mp3';
+import firstNoel from './the-first-noel.mp3';
+import harkTheHerald from './hark-the-herald.mp3';
+import angelsOnHigh from './angels-on-high.mp3';
+import goodKingWenceslas from './good-king-wenceslas.mp3';
+import comeAllYeFaithful from './o-come-all-ye-faithful.mp3';
 
 const songs = [
   { title: 'Jingle Bells', file: jingleBells },
@@ -19,6 +25,12 @@ const songs = [
   { title: 'Тиха ніч', file: silentNight },
   { title: 'We Wish You a Merry Christmas', file: weWishYou },
   { title: 'О ялинко', file: christmasTree },
+  { title: 'Joy to the World', file: joyToTheWorld },
+  { title: 'The First Noel', file: firstNoel },
+  { title: 'Hark! The Herald Angels Sing', file: harkTheHerald },
+  { title: 'Angels We Have Heard on High', file: angelsOnHigh },
+  { title: 'Good King Wenceslas', file: goodKingWenceslas },
+  { title: 'O Come, All Ye Faithful', file: comeAllYeFaithful },
 ];
 
 export default function App() {
