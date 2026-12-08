@@ -3,21 +3,25 @@ import { useSearchParams } from 'react-router-dom';
 import ProductCard from './ProductCard.jsx';
 import { products } from './products.js';
 
-export default function Products() {
+const categories = [...new Set(products.map((product) => product.category))].sort((a, b) => a.localeCompare(b, 'uk'));
+
+export default function Products({ onAdd }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') ?? '';
+  const category = searchParams.get('category') ?? '';
   const search = query.trim().toLowerCase();
   const matchingProducts = products.filter((product) =>
+    (!category || product.category === category) &&
     `${product.title} ${product.category} ${product.description}`.toLowerCase().includes(search),
   );
 
-  function updateSearch(value) {
+  function updateSearch(key, value) {
     const params = new URLSearchParams(searchParams);
 
     if (value) {
-      params.set('q', value);
+      params.set(key, value);
     } else {
-      params.delete('q');
+      params.delete(key);
     }
 
     setSearchParams(params, { replace: true });
@@ -27,14 +31,25 @@ export default function Products() {
     <>
       <section className="container catalog-heading">
         <h1>Каталог подарунків</h1>
-        <label htmlFor="search">Пошук товарів</label>
-        <input
-          id="search"
-          type="search"
-          placeholder="Наприклад, чашка"
-          value={query}
-          onChange={(event) => updateSearch(event.target.value)}
-        />
+        <div className="catalog-filters">
+          <div>
+            <label htmlFor="search">Пошук товарів</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Наприклад, чашка"
+              value={query}
+              onChange={(event) => updateSearch('q', event.target.value)}
+            />
+          </div>
+          <div>
+            <label htmlFor="category">Категорія</label>
+            <select id="category" value={category} onChange={(event) => updateSearch('category', event.target.value)}>
+              <option value="">Усі категорії</option>
+              {categories.map((name) => <option key={name}>{name}</option>)}
+            </select>
+          </div>
+        </div>
       </section>
       <section className="container catalog" aria-label="Товари">
         <h2 className="result-count">
@@ -43,14 +58,14 @@ export default function Products() {
         {matchingProducts.length ? (
           <div className="product-list">
             {matchingProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} onAdd={onAdd} />
             ))}
           </div>
         ) : (
           <div className="empty">
             <h2>Товарів не знайдено</h2>
-            <button type="button" className="button" onClick={() => updateSearch('')}>
-              Очистити пошук
+            <button type="button" className="button" onClick={() => setSearchParams({}, { replace: true })}>
+              Скинути фільтри
             </button>
           </div>
         )}

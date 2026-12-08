@@ -1,8 +1,8 @@
-import React from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import Snow from './Snow.jsx';
 
-function Header({ music }) {
+function Header({ music, cartCount }) {
   return (
     <header className="header">
       <div className="container header-inner">
@@ -10,7 +10,9 @@ function Header({ music }) {
         <nav aria-label="Головна навігація">
           <NavLink to="/" end>Головна</NavLink>
           <NavLink to="/products">Каталог</NavLink>
+          <NavLink to="/cart">Кошик ({cartCount})</NavLink>
         </nav>
+        <span className="sr-only" role="status">Товарів у кошику: {cartCount}</span>
         <div className="shop-music" role="group" aria-label="Різдвяна музика">
           <span>{music.title}</span>
           <button type="button" onClick={music.onToggle}>
@@ -34,10 +36,16 @@ function Footer() {
   );
 }
 
-export default function Layout({ music }) {
+export default function Layout({ music, cartCount }) {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <>
-      <Header music={music} />
+      <Header music={music} cartCount={cartCount} />
       <main>
         <Outlet />
       </main>

@@ -1,28 +1,28 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import ProductImage from './ProductImage.jsx';
+import { formatPrice } from './products.js';
 
-export default function ProductCard({ product }) {
-  const [imageError, setImageError] = useState(false);
-
+export default function ProductCard({ product, onAdd }) {
   return (
     <article className="product">
-      <div className="product-image">
-        {imageError ? (
-          <span className="no-photo">Фото недоступне</span>
-        ) : (
-          <img
-            src={product.image}
-            alt={product.title}
-            loading="lazy"
-            onError={() => setImageError(true)}
-          />
-        )}
-      </div>
+      <ProductImage product={product} />
       <div className="product-details">
-        <h3>{product.title}</h3>
+        <h3><Link to={`/products/${product.id}`}>{product.title}</Link></h3>
         <p className="category">{product.category}</p>
         <p>{product.description}</p>
       </div>
-      <strong className="price">{product.price.toLocaleString('uk-UA')} ₴</strong>
+      <div className="product-actions">
+        <strong className="price">{formatPrice(product.price)}</strong>
+        <button
+          type="button"
+          className="button button-outline"
+          onClick={() => onAdd(product.id)}
+          aria-label={`Додати в кошик: ${product.title}`}
+        >
+          У кошик
+        </button>
+      </div>
     </article>
   );
 }

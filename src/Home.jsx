@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import ProductCard from './ProductCard.jsx';
 import { products } from './products.js';
 
-export default function Home() {
+export default function Home({ onAdd }) {
   return (
     <>
       <section className="container intro">
@@ -15,7 +15,7 @@ export default function Home() {
         <h2>Ідеї для подарунків</h2>
         <div className="product-list">
           {products.slice(0, 3).map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} onAdd={onAdd} />
           ))}
         </div>
       </section>

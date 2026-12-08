@@ -3,6 +3,9 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './Layout.jsx';
 import Home from './Home.jsx';
 import Products from './Products.jsx';
+import ProductDetails from './ProductDetails.jsx';
+import Cart from './Cart.jsx';
+import { products } from './products.js';
 import WelcomeIntro from './WelcomeIntro.jsx';
 import introSound from './welcome.mp3';
 import jingleBells from './jingle-bells.mp3';
@@ -33,6 +36,18 @@ const songs = [
   { title: 'O Come, All Ye Faithful', file: comeAllYeFaithful },
 ];
 
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('christmas-cart'));
+    return Object.fromEntries(products.flatMap(({ id }) => {
+      const quantity = saved?.[id];
+      return Number.isSafeInteger(quantity) && quantity > 0 ? [[id, quantity]] : [];
+    }));
+  } catch {
+    return {};
+  }
+}
+
 export default function App() {
   const { pathname } = useLocation();
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -41,11 +56,38 @@ export default function App() {
   ));
   const [songIndex, setSongIndex] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [cart, setCart] = useState(readCart);
   const audio = useRef(null);
   const audioMode = useRef('');
   const introId = useRef(0);
   const playAfterIntro = useRef(false);
   const showIntro = Boolean(intro) && pathname === '/';
+  const cartCount = Object.values(cart).reduce((total, quantity) => total + quantity, 0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('christmas-cart', JSON.stringify(cart));
+    } catch {}
+  }, [cart]);
+
+  function changeQuantity(id, change) {
+    setCart((current) => {
+      const next = { ...current };
+      const quantity = (next[id] ?? 0) + change;
+
+      if (quantity > 0) {
+        next[id] = quantity;
+      } else {
+        delete next[id];
+      }
+
+      return next;
+    });
+  }
+
+  function addProduct(id) {
+    changeQuantity(id, 1);
+  }
 
   const setAudioSource = useCallback((file, mode) => {
     const player = audio.current;
@@ -140,9 +182,11 @@ export default function App() {
     <>
       <div className="shop-content" inert={showIntro}>
         <Routes>
-          <Route element={<Layout music={music} />}>
-            <Route index element={<Home />} />
-            <Route path="products" element={<Products />} />
+          <Route element={<Layout music={music} cartCount={cartCount} />}>
+            <Route index element={<Home onAdd={addProduct} />} />
+            <Route path="products" element={<Products onAdd={addProduct} />} />
+            <Route path="products/:id" element={<ProductDetails onAdd={addProduct} />} />
+            <Route path="cart" element={<Cart cart={cart} onChangeQuantity={changeQuantity} />} />
           </Route>
         </Routes>
       </div>
